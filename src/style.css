@@ -1,0 +1,286 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #26352f;
+  background: #f6f5f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button, input {
+  font: inherit;
+}
+
+.page {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero {
+  min-height: 390px;
+  padding: 65px 22px 55px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(145deg, #173b32, #315c49);
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #b99b68;
+}
+
+.hero h1 {
+  max-width: 650px;
+  margin: 24px auto 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 7vw, 48px);
+  line-height: 1.2;
+}
+
+.hero p:not(.eyebrow) {
+  line-height: 1.8;
+  color: #e7eee9;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 23px;
+  border-radius: 30px;
+  background: #c4a675;
+  color: #173b32;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 45px 22px 20px;
+  text-align: center;
+}
+
+.intro h2,
+.booking h2 {
+  font-family: 'Playfair Display', serif;
+  color: #173b32;
+}
+
+.intro p:not(.eyebrow) {
+  color: #69766e;
+  line-height: 1.7;
+}
+
+.booking {
+  max-width: 720px;
+  margin: 10px auto 55px;
+  padding: 28px 22px;
+}
+
+.booking h2 {
+  margin: 28px 0 18px;
+  font-size: 23px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 125px;
+  padding: 17px;
+  border: 1px solid #dedfd5;
+  border-radius: 13px;
+  background: #fff;
+  color: #26352f;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option.selected {
+  border: 2px solid #315c49;
+  background: #edf3ed;
+}
+
+.option-name {
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.option-detail {
+  color: #7b857e;
+  font-size: 12px;
+}
+
+.option strong {
+  margin-top: auto;
+  color: #315c49;
+  font-size: 19px;
+}
+
+.option small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fields input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid #d8ddd5;
+  border-radius: 9px;
+  background: #fff;
+  color: #26352f;
+}
+
+.notice {
+  margin-top: 25px;
+  padding: 18px;
+  border-left: 4px solid #b99b68;
+  border-radius: 8px;
+  background: #eeeae0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.notice p {
+  margin-bottom: 0;
+}
+
+.summary {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #e1e3dc;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.summary h2 {
+  margin-top: 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0eb;
+  font-size: 13px;
+}
+
+.summary-row strong {
+  text-align: right;
+}
+
+.summary-row.total {
+  color: #24513d;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.small {
+  color: #7b857e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.whatsapp {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #267b50;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.whatsapp:hover {
+  background: #1e6340;
+}
+
+.center {
+  text-align: center;
+}
+
+footer {
+  padding: 35px 22px;
+  background: #173b32;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+footer .small {
+  color: #c6d1ca;
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 350px;
+    padding-top: 55px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .option {
+    min-height: 105px;
+  }
+
+  .booking {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  }
