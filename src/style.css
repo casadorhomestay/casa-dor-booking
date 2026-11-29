@@ -7,6 +7,7 @@
   background: #f6f5f0;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  font-weight: 400;
 }
 
 * {
@@ -22,12 +23,17 @@ body {
   min-width: 320px;
 }
 
-button, input {
+button, input, select, textarea {
   font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .page {
   width: 100%;
+  min-height: 100vh;
   overflow: hidden;
 }
 
@@ -36,10 +42,13 @@ button, input {
   padding: 65px 22px 55px;
   text-align: center;
   color: #fff;
-  background: linear-gradient(145deg, #173b32, #315c49);
+  background:
+    radial-gradient(circle at top right, rgba(196,166,117,.18), transparent 35%),
+    linear-gradient(145deg, #173b32, #315c49);
 }
 
 .brand {
+  margin-top: 22px;
   font-family: 'Playfair Display', serif;
   font-size: 35px;
   font-weight: 700;
@@ -70,6 +79,7 @@ button, input {
   display: inline-block;
   margin-top: 22px;
   padding: 14px 23px;
+  border: 0;
   border-radius: 30px;
   background: #c4a675;
   color: #173b32;
@@ -96,13 +106,13 @@ button, input {
 }
 
 .booking {
-  max-width: 720px;
+  max-width: 760px;
   margin: 10px auto 55px;
   padding: 28px 22px;
 }
 
 .booking h2 {
-  margin: 28px 0 18px;
+  margin: 32px 0 18px;
   font-size: 23px;
 }
 
@@ -125,6 +135,12 @@ button, input {
   color: #26352f;
   text-align: left;
   cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.option:hover {
+  border-color: #315c49;
+  transform: translateY(-2px);
 }
 
 .option.selected {
@@ -159,26 +175,51 @@ button, input {
   gap: 16px;
 }
 
-.fields label {
+.fields label,
+.guest-row label {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
   font-size: 13px;
   font-weight: 700;
 }
 
-.fields input {
+.fields input,
+.fields select,
+.fields textarea,
+.guest-row input,
+.guest-row select {
   width: 100%;
   min-height: 48px;
-  padding: 10px;
+  padding: 11px;
   border: 1px solid #d8ddd5;
   border-radius: 9px;
+  outline: none;
   background: #fff;
   color: #26352f;
 }
 
+.fields textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.fields input:focus,
+.fields select:focus,
+.fields textarea:focus,
+.guest-row input:focus,
+.guest-row select:focus {
+  border-color: #315c49;
+  box-shadow: 0 0 0 3px rgba(49,92,73,.10);
+}
+
+.full-field {
+  grid-column: 1 / -1;
+}
+
 .notice {
-  margin-top: 25px;
+  margin-top: 22px;
   padding: 18px;
   border-left: 4px solid #b99b68;
   border-radius: 8px;
@@ -191,8 +232,30 @@ button, input {
   margin-bottom: 0;
 }
 
+.refresh-button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: 1px solid #315c49;
+  border-radius: 8px;
+  background: transparent;
+  color: #24513d;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guest-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 15px;
+  border: 1px solid #e1e3dc;
+  border-radius: 10px;
+  background: #fff;
+}
+
 .summary {
-  margin-top: 25px;
+  margin-top: 20px;
   padding: 22px;
   border: 1px solid #e1e3dc;
   border-radius: 13px;
@@ -244,7 +307,24 @@ button, input {
   background: #1e6340;
 }
 
+.whatsapp:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 .center {
+  text-align: center;
+}
+
+.confirmation {
+  max-width: 650px;
+}
+
+.confirmation h2 {
+  margin-top: 0;
+}
+
+.confirmation .hero-button {
   text-align: center;
 }
 
@@ -265,10 +345,14 @@ footer .small {
   color: #c6d1ca;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .hero {
     min-height: 350px;
     padding-top: 55px;
+  }
+
+  .brand {
+    font-size: 30px;
   }
 
   .options {
@@ -282,5 +366,25 @@ footer .small {
   .booking {
     padding-right: 16px;
     padding-left: 16px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .full-field {
+    grid-column: auto;
+  }
+
+  .guest-row {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    padding: 16px;
+  }
+
+  .summary-row {
+    font-size: 12px;
   }
   }
