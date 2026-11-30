@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { supabase, isSupabaseConfigured } from "./supabase";
 import "./style.css";
+import Admin from "./Admin";
 
 const OPTIONS = [
   { code: "WHOLE", name: "Seluruh Homestay", detail: "Keseluruhan rumah", price: 250 },
