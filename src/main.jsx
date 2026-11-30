@@ -271,6 +271,13 @@ function App() {
         <h1>Penginapan Selesa untuk Anda & Keluarga</h1>
         <p>Homestay & Roomstay di Taman Meranti, Alor Setar</p>
         <a className="hero-button" href="#booking">Tempah Sekarang</a>
+       <button
+  type="button"
+  className="refresh-button"
+  onClick={() => setShowAdmin(true)}
+>
+  Admin
+</button> 
       </header>
 
       <section className="intro">
