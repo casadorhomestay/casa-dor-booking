@@ -239,7 +239,26 @@ function App() {
       setBusy(false);
     }
   }
-
+if (showAdmin) {
+  return (
+    <>
+      <button
+        onClick={() => setShowAdmin(false)}
+        style={{
+          padding: "12px",
+          margin: "12px",
+          background: "#174c38",
+          color: "white",
+          border: 0,
+          borderRadius: "8px",
+        }}
+      >
+        Kembali ke Tempahan Pelanggan
+      </button>
+      <Admin />
+    </>
+  );
+}
   if (bookingResult) {
     return (
       <main className="page">
