@@ -34,6 +34,7 @@ const addDays = (date, days) => {
 };
 
 function App() {
+  const [showAdmin, setShowAdmin] = useState(false); 
   const [optionCode, setOptionCode] = useState("WHOLE");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
