@@ -413,16 +413,54 @@ if (showAdmin) {
         </div>
 
         <h2>6. Bukti Pindahan Cagaran</h2>
-        <div className="fields">
-          <label className="full-field">Nombor rujukan pindahan bank
-            <input value={bankReference} onChange={(e) => setBankReference(e.target.value)} required />
-          </label>
-          <label className="full-field">Muat naik bukti pembayaran RM50
-            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setProof(e.target.files?.[0] || null)} required />
-          </label>
-        </div>
-        <p className="small">Format diterima: JPG, PNG, WEBP atau PDF. Saiz maksimum 5 MB. Sila buat pindahan RM50 ke akaun bank Casa D'Or dan lampirkan bukti pembayaran. Maklumat akaun bank perlu dipaparkan di sini selepas butiran akaun disahkan.</p>
+        {checkIn && checkOut && !loadingAvailability &&
+        availability.length > 0 && dateRangeAvailable() ? (
+          <>
+            <div className="notice">
+              <strong>Maklumat Pindahan Bank</strong>
+              <p>
+                <strong>Bank:</strong> Bank Rakyat<br />
+                <strong>Nama pemegang akaun:</strong> Mardiana binti Omar<br />
+                <strong>Nombor akaun:</strong> 1102479825
+              </p>
+              <p>Sila pindahkan cagaran keselamatan RM50 ke akaun di atas.</p>
+            </div>
 
+            <div className="fields">
+              <label className="full-field">
+                Nombor rujukan pindahan bank
+                <input
+                  value={bankReference}
+                  onChange={(e) => setBankReference(e.target.value)}
+                  required
+                />
+              </label>
+              <label className="full-field">
+                Muat naik bukti pembayaran RM50
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  onChange={(e) => setProof(e.target.files?.[0] || null)}
+                  required
+                />
+              </label>
+            </div>
+            <p className="small">
+              Format diterima: JPG, PNG, WEBP atau PDF.
+              Saiz maksimum 5 MB.
+            </p>
+          </>
+        ) : (
+          <div className="notice">
+            <strong>Maklumat pembayaran belum dipaparkan</strong>
+            <p>
+              Sila pilih jenis penginapan dan tarikh daftar masuk
+              serta daftar keluar. Maklumat akaun bank akan dipaparkan
+              selepas ketersediaan disahkan.
+            </p>
+          </div>
+        )}
+        
         {message && <div className="notice" role="status">{message}</div>}
 
         <button className="whatsapp" type="submit" disabled={busy}>
