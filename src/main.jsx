@@ -113,11 +113,24 @@ function App() {
   }, [availability, optionCode]);
 
   function dateRangeAvailable() {
-    if (!checkIn || !checkOut || nights < 1) return false;
-    const dates = [];
-    for (let d = checkIn; d < checkOut; d = addDays(d, 1)) dates.push(d);
-    return dates.every((d) => !unavailableDates.includes(d));
+  if (!checkIn || !checkOut || nights < 1) return false;
+
+  const dates = [];
+
+  for (let d = checkIn; d < checkOut; d = addDays(d, 1)) {
+    dates.push(d);
   }
+
+  return dates.every((day) => {
+    const record = availability.find(
+      (item) =>
+        item.option_code === optionCode &&
+        item.day === day
+    );
+
+    return record?.available === true;
+  });
+}
 
   function updateGuest(index, field, value) {
     setGuests((current) =>
@@ -289,26 +302,28 @@ if (showAdmin) {
         <div className="brand">CASA D'OR</div>
         <h1>Penginapan Selesa untuk Anda & Keluarga</h1>
         <p>Homestay & Roomstay di Taman Meranti, Alor Setar</p>
-        <a className="hero-button" href="#booking">Tempah Sekarang</a>
-       <button
-  
-<button
-  type="button"
-  onClick={() => setShowAdmin(true)}
-  style={{
-    backgroundColor: "#D4AF37",
-    color: "#174c38",
-    border: "2px solid #D4AF37",
-    padding: "12px 20px",
-    borderRadius: "8px",
-    fontWeight: "bold",
-    fontSize: "16px",
-    cursor: "pointer",
-    marginLeft: "10px",
-  }}
->
-  ADMIN
-</button>
+        
+        <a className="hero-button" href="#booking">
+          Tempah Sekarang
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setShowAdmin(true)}
+          style={{
+            backgroundColor: "#D4AF37",
+            color: "#174c38",
+            border: "2px solid #D4AF37",
+            padding: "12px 20px",
+            borderRadius: "8px",
+            fontWeight: "bold",
+            fontSize: "16px",
+            cursor: "pointer",
+            marginLeft: "10px",
+          }}
+        >
+          ADMIN
+        </button>
 
       </header>
 
