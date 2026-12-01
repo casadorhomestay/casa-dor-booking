@@ -291,12 +291,25 @@ if (showAdmin) {
         <p>Homestay & Roomstay di Taman Meranti, Alor Setar</p>
         <a className="hero-button" href="#booking">Tempah Sekarang</a>
        <button
+  
+<button
   type="button"
-  className="refresh-button"
   onClick={() => setShowAdmin(true)}
+  style={{
+    backgroundColor: "#D4AF37",
+    color: "#174c38",
+    border: "2px solid #D4AF37",
+    padding: "12px 20px",
+    borderRadius: "8px",
+    fontWeight: "bold",
+    fontSize: "16px",
+    cursor: "pointer",
+    marginLeft: "10px",
+  }}
 >
-  Admin
-</button> 
+  ADMIN
+</button>
+
       </header>
 
       <section className="intro">
