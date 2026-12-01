@@ -412,20 +412,18 @@ if (showAdmin) {
           <p className="small">Cagaran keselamatan RM50 dipulangkan dalam tempoh 24 jam selepas daftar keluar jika pemeriksaan mendapati tiada kerosakan. Jika kerosakan direkodkan, cagaran boleh ditahan.</p>
         </div>
 
+        
         <h2>6. Bukti Pindahan Cagaran</h2>
         {checkIn && checkOut && !loadingAvailability &&
         availability.length > 0 && dateRangeAvailable() ? (
           <>
             <div className="notice">
-              <strong>Maklumat Pindahan Bank</strong>
-              <p>
-                <strong>Bank:</strong> Bank Rakyat<br />
-                <strong>Nama pemegang akaun:</strong> Mardiana binti Omar<br />
-                <strong>Nombor akaun:</strong> 1102479825
-              </p>
-              <p>Sila pindahkan cagaran keselamatan RM50 ke akaun di atas.</p>
+              <strong>MAKLUMAT PEMINDAHAN BANK</strong>
+              <p><strong>Bank:</strong> Bank Rakyat</p>
+              <p><strong>Nama pemegang akaun:</strong> Mardiana binti Omar</p>
+              <p><strong>Nombor akaun:</strong> 1102479825</p>
+              <p>Sila pindahkan cagaran keselamatan RM50 ke akaun ini.</p>
             </div>
-
             <div className="fields">
               <label className="full-field">
                 Nombor rujukan pindahan bank
@@ -452,14 +450,11 @@ if (showAdmin) {
           </>
         ) : (
           <div className="notice">
-            <strong>Maklumat pembayaran belum dipaparkan</strong>
-            <p>
-              Sila pilih jenis penginapan dan tarikh daftar masuk
-              serta daftar keluar. Maklumat akaun bank akan dipaparkan
-              selepas ketersediaan disahkan.
-            </p>
+            Maklumat akaun bank akan dipaparkan selepas anda
+            memilih tarikh dan sistem mengesahkan ketersediaan.
           </div>
         )}
+
         
         {message && <div className="notice" role="status">{message}</div>}
 
