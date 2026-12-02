@@ -56,7 +56,24 @@ function App() {
   const [bookingResult, setBookingResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+const [resetMode, setResetMode] = useState(false);
+const [newPassword, setNewPassword] = useState("");
+const [confirmPassword, setConfirmPassword] = useState("");
+const [resetMessage, setResetMessage] = useState("");
 
+useEffect(() => {
+  if (!supabase) return;
+
+  const { data } = supabase.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      setResetMode(true);
+    }
+  });
+
+  return () => {
+    data.subscription.unsubscribe();
+  };
+}, []);
   const selected = OPTIONS.find((o) => o.code === optionCode);
   const nights = checkIn && checkOut
     ? Math.round((new Date(`${checkOut}T12:00:00`) - new Date(`${checkIn}T12:00:00`)) / 86400000)
@@ -252,6 +269,71 @@ function App() {
       setBusy(false);
     }
   }
+ if (resetMode) {
+  async function updatePassword(event) {
+    event.preventDefault();
+    setResetMessage("");
+
+    if (newPassword.length < 8) {
+      setResetMessage("Kata laluan mestilah sekurang-kurangnya 8 aksara.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setResetMessage("Kedua-dua kata laluan tidak sepadan.");
+      return;
+    }
+
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+
+    if (error) {
+      setResetMessage(error.message);
+      return;
+    }
+
+    setResetMessage("Kata laluan berjaya dikemaskini. Sila log masuk sebagai Admin.");
+    setNewPassword("");
+    setConfirmPassword("");
+  }
+
+  return (
+    <main className="page">
+      <section className="booking">
+        <h2>Tetapkan Kata Laluan Admin</h2>
+
+        <form onSubmit={updatePassword}>
+          <label>Kata laluan baharu</label>
+          <input
+            type="password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            minLength="8"
+            required
+          />
+
+          <label>Sahkan kata laluan baharu</label>
+          <input
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            minLength="8"
+            required
+          />
+
+          {resetMessage && (
+            <div className="notice">{resetMessage}</div>
+          )}
+
+          <button className="whatsapp" type="submit">
+            Simpan Kata Laluan Baharu
+          </button>
+        </form>
+      </section>
+    </main>
+  );
+} 
 if (showAdmin) {
   return (
     <>
