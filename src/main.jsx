@@ -193,6 +193,34 @@ useEffect(() => {
     setBusy(true);
 
     try {
+      const { data: freshAvailability, error: availabilityError } =
+  await supabase.rpc("public_availability", {
+    p_from: checkIn,
+    p_to: checkOut,
+  });
+
+if (availabilityError) {
+  throw new Error("Tidak dapat menyemak ketersediaan terkini. Sila cuba semula.");
+}
+
+const datesAvailable = [];
+
+for (let day = checkIn; day < checkOut; day = addDays(day, 1)) {
+  const record = (freshAvailability || []).find(
+    (item) =>
+      item.option_code === optionCode &&
+      item.day === day
+  );
+
+  datesAvailable.push(record?.available === true);
+}
+
+if (!datesAvailable.every(Boolean)) {
+  setMessage("Tarikh pilihan tidak tersedia atau telah ditempah. Sila pilih tarikh lain.");
+  return;
+}
+
+setAvailability(freshAvailability || []);
       const { data: bookingData, error: bookingError } = await supabase.rpc(
         "create_booking_v2",
         {
